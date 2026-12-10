@@ -1,0 +1,105 @@
+#name	Yorùbá
+# FrameByFrame interface text. Each line: English<TAB>translation. First draft - corrections welcome.
+Media	Mídíà
+Audio	Ohùn
+Text	Ọ̀rọ̀
+Stickers	Àlẹ̀mọ́
+Effects	Ipa
+Transitions	Ìyípadà
+Filters	Àlẹ̀mọ́ àwọ̀
+Captions	Àkọlé
+Video	Fídíò
+Mask	Ìbòjú
+Adjust	Àtúnṣe
+Speed	Ìyára
+Animate	Ìṣípòpadà
+Style	Ọ̀nà
+Export	Gbé jáde
+Add track	Fi ọ̀nà kún
+Import media	Mú mídíà wọlé
+Home	Ilé
+Open project file...	Ṣí fáìlì iṣẹ́...
+Welcome back	Ẹ kú àbọ̀
+Welcome to FrameByFrame	Ẹ káàbọ̀ sí FrameByFrame
+Start something new, or pick up where you left off.	Bẹ̀rẹ̀ nǹkan tuntun, tàbí tẹ̀síwájú níbi tí o dúró sí.
+New project	Iṣẹ́ tuntun
+Canvas matches your first clip	Ìwọ̀n yóò tẹ̀lé fídíò àkọ́kọ́
+Start from a template	Bẹ̀rẹ̀ láti àpẹẹrẹ
+Your projects	Àwọn iṣẹ́ rẹ
+YouTube / widescreen	YouTube / ìbú
+Square post	Àwòrán onígun mẹ́rin
+Portrait post	Àwòrán òró
+Birthday wishes	Ìkíni ọjọ́ ìbí
+Product promo	Ìpolówó ọjà
+Vlog intro	Ìbẹ̀rẹ̀ vlog
+Quote card	Kádì ọ̀rọ̀
+Countdown 3-2-1	Kíkà sẹ́yìn 3-2-1
+Big sale	Àtàjà ńlá
+Remove background (AI)	Yọ ẹ̀yìn kúrò (AI)
+Cut out the person / subject	Gé ẹni náà jáde
+Transform & keyframes	Ìyípadà àti àmì
+Scale	Ìwọ̀n
+Position X	Ipò X
+Position Y	Ipò Y
+Rotate	Yí i
+Opacity	Ìríkọjá
+Stabilize	Mú dúró ṣinṣin
+Off	Pa
+Light	Díẹ̀
+Steady	Ṣinṣin
+Locked	Títìpa
+Motion tracking	Títẹ̀lé ìṣípòpadà
+Track an object	Tẹ̀lé nǹkan kan
+Auto highlights	Àwọn àkókò tó dára jù
+Make a highlight reel	Ṣe fídíò àṣàyàn
+Enhance quality	Mú dára síi
+Sharp upscale (for small or soft video)	Fẹ̀ ẹ́ kí ó mọ́ (fídíò kékeré)
+Remove object / watermark	Yọ nǹkan / àmì kúrò
+Volume	Ariwo
+Fade in	Wọlé díẹ̀díẹ̀
+Fade out	Jáde díẹ̀díẹ̀
+Normal	Déédé
+Curve	Ìtẹ̀
+Brightness	Ìmọ́lẹ̀
+Contrast	Ìyàtọ̀
+Saturation	Agbára àwọ̀
+Temperature	Gbígbóná
+Feather	Etí rírọ̀
+Invert	Yí padà
+Blend	Àdàpọ̀
+Crop	Gé etí
+Volume line	Ìlà ariwo
+Sound library	Ilé ìkówèésí ohùn
+Music	Orin
+Sound effects	Ìró pàtàkì
+Voice-over	Ohùn àlàyé
+Import music / sound	Mú orin wọlé
+Language	Èdè
+Saving	Ìpamọ́
+Preview	Àyẹ̀wò
+Updates	Àwọn ìmúdójúìwọ̀n
+Help	Ìrànlọ́wọ́
+Translate captions	Túmọ̀ àkọlé
+Translate all captions	Túmọ̀ gbogbo àkọlé
+Add adjustment layer	Fi ìpele àtúnṣe kún
+Smooth slow-mo (creates in-between frames)	Ìlọ́ra dídán (ṣẹ̀dá àwòrán àárín)
+Mute clip	Pa ohùn
+Remove a colour	Yọ àwọ̀ kan
+Chroma key (green screen)	Ìbòjú aláwọ̀ ewé
+Split	Pín
+Delete	Pa rẹ́
+Duplicate	Ṣe ẹ̀dà
+Undo	Ṣàtúnṣe padà
+Redo	Ṣe é lẹ́ẹ̀kan sí i
+Done	Ó parí
+Cancel	Fagilé
+Settings	Ètò
+Record	Gbà sílẹ̀
+Auto captions	Àkọlé aládàáṣe
+Edit captions	Ṣàtúnṣe àkọlé
+Empty track	Ọ̀nà òfo
+Audio track	Ọ̀nà ohùn
+Adjustment layer	Ìpele àtúnṣe
+Translations are a first draft - you can improve them in the app's lang folder.	Ìtúmọ̀ yìí jẹ́ àkọ́kọ́ - o lè tún un ṣe nínú fódà lang.
+Template ready - change the words, and drop your own videos on the Main track	Àpẹẹrẹ ti ṣetán - yí ọ̀rọ̀ padà, kí o sì fi fídíò rẹ sí ọ̀nà Main
+Sound added at the playhead	A ti fi ohùn kún

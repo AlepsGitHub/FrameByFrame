@@ -1,0 +1,105 @@
+#name	Hausa
+# FrameByFrame interface text. Each line: English<TAB>translation. First draft - corrections welcome.
+Media	Kafofin
+Audio	Sauti
+Text	Rubutu
+Stickers	Lambobi
+Effects	Tasiri
+Transitions	Sauyi
+Filters	Matatar launi
+Captions	Taken magana
+Video	Bidiyo
+Mask	Abin rufe
+Adjust	Daidaita
+Speed	Gudun
+Animate	Motsi
+Style	Salo
+Export	Fitar
+Add track	Ƙara layi
+Import media	Shigo da kafofin
+Home	Gida
+Open project file...	Buɗe fayil ɗin aiki...
+Welcome back	Barka da dawowa
+Welcome to FrameByFrame	Barka da zuwa FrameByFrame
+Start something new, or pick up where you left off.	Fara sabon abu, ko ci gaba daga inda ka tsaya.
+New project	Sabon aiki
+Canvas matches your first clip	Girma zai bi bidiyon farko
+Start from a template	Fara daga samfuri
+Your projects	Ayyukanka
+YouTube / widescreen	YouTube / fadi
+Square post	Hoto murabba'i
+Portrait post	Hoto a tsaye
+Birthday wishes	Taya murnar haihuwa
+Product promo	Tallata kaya
+Vlog intro	Gabatarwar vlog
+Quote card	Katin magana
+Countdown 3-2-1	Ƙidaya 3-2-1
+Big sale	Babban rangwame
+Remove background (AI)	Cire bango (AI)
+Cut out the person / subject	Yanke mutumin
+Transform & keyframes	Sauyi da maɓallan firam
+Scale	Girma
+Position X	Matsayi X
+Position Y	Matsayi Y
+Rotate	Juya
+Opacity	Bayyanuwa
+Stabilize	Daidaita girgiza
+Off	A kashe
+Light	Kaɗan
+Steady	Daidai
+Locked	Kulle
+Motion tracking	Bin motsi
+Track an object	Bi wani abu
+Auto highlights	Mafi kyawun lokuta
+Make a highlight reel	Yi bidiyon zaɓaɓɓu
+Enhance quality	Inganta inganci
+Sharp upscale (for small or soft video)	Ƙara girma da kaifi (ƙaramin bidiyo)
+Remove object / watermark	Cire abu / alama
+Volume	Ƙara
+Fade in	Shigowa a hankali
+Fade out	Fita a hankali
+Normal	Na yau da kullum
+Curve	Lanƙwasa
+Brightness	Haske
+Contrast	Bambanci
+Saturation	Ƙarfin launi
+Temperature	Zafi
+Feather	Gefe mai laushi
+Invert	Juya
+Blend	Haɗawa
+Crop	Yanke gefe
+Volume line	Layin ƙara
+Sound library	Ɗakin sauti
+Music	Kiɗa
+Sound effects	Tasirin sauti
+Voice-over	Muryar bayani
+Import music / sound	Shigo da kiɗa / sauti
+Language	Harshe
+Saving	Ajiyewa
+Preview	Duba
+Updates	Sabuntawa
+Help	Taimako
+Translate captions	Fassara taken magana
+Translate all captions	Fassara duka
+Add adjustment layer	Ƙara layin daidaitawa
+Smooth slow-mo (creates in-between frames)	Jinkiri mai santsi (yana ƙara firam)
+Mute clip	Kashe sauti
+Remove a colour	Cire launi
+Chroma key (green screen)	Bangon kore
+Split	Raba
+Delete	Share
+Duplicate	Kwafi
+Undo	Soke
+Redo	Maimaita
+Done	An gama
+Cancel	Soke
+Settings	Saituna
+Record	Nada
+Auto captions	Taken magana kai tsaye
+Edit captions	Gyara taken magana
+Empty track	Layi mara komai
+Audio track	Layin sauti
+Adjustment layer	Layin daidaitawa
+Translations are a first draft - you can improve them in the app's lang folder.	Fassarar farkon rubutu ce - zaka iya gyara ta a cikin fayil ɗin lang.
+Template ready - change the words, and drop your own videos on the Main track	Samfuri ya shirya - canza kalmomin, ka sa bidiyonka a layin Main
+Sound added at the playhead	An ƙara sauti

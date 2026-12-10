@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameByFrame - Video Editor</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #141416; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #ececf0; }
+  #canvas { position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; display: block; outline: none; }
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px; background: #141416; z-index: 5; transition: opacity .4s; }
+  .overlay.hidden { opacity: 0; pointer-events: none; }
+  .logo { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; letter-spacing: .2px; }
+  .mark { width: 46px; height: auto; display: block; }
+  .unused-mark:after { content: ""; position: absolute; left: 20px; top: 14px; border-left: 17px solid #0a161c; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .bar { width: 280px; height: 6px; border-radius: 6px; background: #26262b; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #7be3f3); transition: width .2s; }
+  .status { font-size: 14px; color: #8c8c96; min-height: 18px; }
+  .note { font-size: 12.5px; color: #6f6f7a; max-width: 380px; text-align: center; line-height: 1.5; }
+  #busy { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); background: rgba(10,10,12,.92); border: 1px solid #2f2f36; padding: 10px 18px; border-radius: 20px; font-size: 14px; z-index: 6; display: none; }
+  #drop { position: fixed; inset: 10px; border: 3px dashed #22d3ee; border-radius: 16px; background: rgba(34,211,238,.08); display: none; align-items: center; justify-content: center; font-size: 22px; z-index: 7; pointer-events: none; }
+  body.dragging #drop { display: flex; }
+  #small { display: none; }
+  @media (max-width: 900px), (max-height: 520px) {
+    #small { display: flex; position: fixed; inset: 0; z-index: 9; background: #141416; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 24px; text-align: center; }
+    #small button { background: #22d3ee; border: 0; color: #0a161c; font-weight: 700; padding: 10px 18px; border-radius: 10px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+
+<div class="overlay" id="loader">
+  <div class="logo"><img class="mark" src="assets/logo.png" alt="">FrameByFrame</div>
+  <div class="bar"><div id="progress"></div></div>
+  <div class="status" id="status">Loading editor...</div>
+  <div class="note">Runs fully in your browser - your videos never leave this computer.<br>Works best in Microsoft Edge or Chrome on a laptop or desktop.</div>
+</div>
+<div id="busy"></div>
+<div id="drop">Drop videos, photos or music to import</div>
+<div id="small">
+  <div class="logo"><img class="mark" src="assets/logo.png" alt="">FrameByFrame</div>
+  <div>FrameByFrame is built for bigger screens.<br>Open this page on a laptop or desktop in Microsoft Edge or Chrome.</div>
+  <button onclick="document.getElementById('small').remove()">Continue anyway</button>
+</div>
+
+<script>
+  var statusEl = document.getElementById('status'), progressEl = document.getElementById('progress');
+  var busyEl = document.getElementById('busy');
+  var Module = {
+    canvas: document.getElementById('canvas'),
+    print: function(t) { console.log(t); },
+    printErr: function(t) { console.warn(t); },
+    setStatus: function(text) {
+      var m = text && text.match(/\((\d+(\.\d+)?)\/(\d+)\)/);
+      if (m) { progressEl.style.width = (100 * m[1] / m[3]).toFixed(1) + '%'; statusEl.textContent = 'Downloading editor... ' + (m[3] / 1048576).toFixed(1) + ' MB'; }
+      else if (text) statusEl.textContent = text;
+    },
+    monitorRunDependencies: function(left) {},
+    onRuntimeInitialized: function() {
+      statusEl.textContent = 'Loading fonts and stickers...';
+      var fonts = ['Poppins-Regular.ttf', 'Poppins-SemiBold.ttf', 'Poppins-Bold.ttf', 'Poppins-ExtraBold.ttf', 'lucide-icons.ttf', 'DejaVuSans-Extra.ttf', 'DejaVuSans-Extra-Bold.ttf'];
+      ['/assets/fonts', '/assets/stickers', '/models'].forEach(function(d) { try { FS.mkdirTree(d); } catch (e) {} });
+      var get = function(url, dest) {
+        return fetch(url).then(function(r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+          .then(function(b) { FS.writeFile(dest, new Uint8Array(b)); })
+          .catch(function(e) { console.warn('asset', url, e); });
+      };
+      var jobs = fonts.map(function(f) { return get('assets/fonts/' + f, '/assets/fonts/' + f); });
+      jobs.push(fetch('assets/stickers/list.json').then(function(r) { return r.json(); }).then(function(list) {
+        return Promise.all(list.map(function(f) { return get('assets/stickers/' + f, '/assets/stickers/' + f); }));
+      }).catch(function(e) { console.warn('stickers', e); }));
+      jobs.push(get('assets/logo.png', '/assets/logo.png'));
+      // languages, templates, sound library
+      jobs.push(fetch('assets/extra.json').then(function(r) { return r.json(); }).then(function(list) {
+        return Promise.all(list.map(function(rel) {
+          var dir = '/assets/' + rel.substring(0, rel.lastIndexOf('/'));
+          try { FS.mkdirTree(dir); } catch (e) {}
+          var served = rel.replace(/\.m4a$/, '.mp4');  // hosted as .mp4, same audio file
+          return get('assets/' + served.split('/').map(encodeURIComponent).join('/'), '/assets/' + rel);
+        }));
+      }).catch(function(e) { console.warn('extra assets', e); }));
+      try { FS.mkdirTree('/assets/luts'); } catch (e) {}
+      ['Teal_and_Orange', 'Film', 'Moody', 'Golden_hour', 'Cold_blue', 'Bleach_bypass', 'Vintage', 'BandW_contrast'].forEach(function(n) {
+        jobs.push(get('assets/luts/' + n + '.cube.txt', '/assets/luts/' + n + '.cube'));
+      });
+      jobs.push(Module.rfRestoreModels());
+      Promise.all(jobs).then(function() {
+        statusEl.textContent = 'Starting...';
+        Module._rf_main();
+      });
+    },
+    // caption models are remembered in IndexedDB so they only need loading once
+    rfDb: function() {
+      return new Promise(function(res, rej) {
+        try {
+          var q = indexedDB.open('framebyframe', 1);
+          q.onupgradeneeded = function() { q.result.createObjectStore('models'); };
+          q.onsuccess = function() { res(q.result); };
+          q.onerror = function() { rej(q.error); };
+        } catch (e) { rej(e); }
+      });
+    },
+    rfStoreModel: function(name, buf) {
+      Module.rfDb().then(function(db) {
+        var tx = db.transaction('models', 'readwrite');
+        tx.objectStore('models').clear();
+        tx.objectStore('models').put(new Blob([buf]), name);
+      }).catch(function(e) { console.warn('model not remembered', e); });
+    },
+    rfRestoreModels: function() {
+      return Module.rfDb().then(function(db) {
+        return new Promise(function(res) {
+          var tx = db.transaction('models', 'readonly');
+          var st = tx.objectStore('models');
+          var keys = st.getAllKeys();
+          keys.onsuccess = function() {
+            var names = keys.result || [];
+            if (!names.length) { res(); return; }
+            statusEl.textContent = 'Loading caption model...';
+            var g = st.get(names[0]);
+            g.onsuccess = function() {
+              if (!g.result) { res(); return; }
+              g.result.arrayBuffer().then(function(b) { FS.writeFile('/models/' + names[0], new Uint8Array(b)); res(); });
+            };
+            g.onerror = function() { res(); };
+          };
+          keys.onerror = function() { res(); };
+        });
+      }).catch(function() {});
+    },
+    rfReady: function() {
+      progressEl.style.width = '100%';
+      setTimeout(function() { document.getElementById('loader').classList.add('hidden'); Module.canvas.focus(); }, 250);
+    },
+    rfBusy: function(on, text) {
+      if (on) { busyEl.textContent = text; busyEl.style.display = 'block'; }
+      else if (!Module._rf_loading || true) { setTimeout(function() { busyEl.style.display = 'none'; }, 300); }
+    },
+    rfNotice: function(text) {
+      busyEl.textContent = text; busyEl.style.display = 'block';
+      clearTimeout(Module._noticeT); Module._noticeT = setTimeout(function() { busyEl.style.display = 'none'; }, 4000);
+    },
+    rfSave: function(name, blob) {
+      var fallback = function() {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click();
+        setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 10000);
+      };
+      if (!(window.claude && window.claude.use)) { fallback(); return; }
+      window.claude.use('downloads').then(function(d) {
+        if (!d) { fallback(); return; }
+        return d.save({ filename: name, data: blob }).then(function() {
+          Module.rfNotice('Saved ' + name + ' to your downloads');
+        }).catch(function(e) {
+          var code = e && e.code;
+          if (code === 'declined') Module.rfNotice('Download cancelled');
+          else if (code === 'rate_limited') setTimeout(function() { Module.rfSave(name, blob); }, 1500);
+          else Module.rfNotice('Could not save ' + name + (e && e.message ? ': ' + e.message : ''));
+        });
+      }).catch(fallback);
+    },
+    onAbort: function(what) {
+      statusEl.textContent = 'Something went wrong: ' + what + '. Reload the page to try again.';
+    }
+  };
+  window.addEventListener('error', function(e) { statusEl.textContent = 'Error: ' + e.message; });
+  if (!window.WebAssembly || !document.createElement('canvas').getContext('webgl2')) {
+    statusEl.textContent = 'This browser is missing WebGL2/WebAssembly. Please use Microsoft Edge or Chrome.';
+  }
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

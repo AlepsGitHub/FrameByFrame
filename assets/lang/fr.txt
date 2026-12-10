@@ -1,0 +1,96 @@
+#name	Français
+# FrameByFrame interface text. Each line: English<TAB>translation. First draft - corrections welcome.
+Media	Médias
+Text	Texte
+Effects	Effets
+Filters	Filtres
+Captions	Sous-titres
+Video	Vidéo
+Mask	Masque
+Adjust	Réglages
+Speed	Vitesse
+Animate	Animer
+Export	Exporter
+Add track	Ajouter une piste
+Import media	Importer des médias
+Home	Accueil
+Open project file...	Ouvrir un projet...
+Welcome back	Bon retour
+Welcome to FrameByFrame	Bienvenue dans FrameByFrame
+Start something new, or pick up where you left off.	Commencez quelque chose de nouveau, ou reprenez là où vous vous êtes arrêté.
+New project	Nouveau projet
+Canvas matches your first clip	Le format suit votre premier clip
+Start from a template	Partir d'un modèle
+Your projects	Vos projets
+YouTube / widescreen	YouTube / écran large
+Square post	Publication carrée
+Portrait post	Publication portrait
+Birthday wishes	Joyeux anniversaire
+Product promo	Promo produit
+Vlog intro	Intro de vlog
+Quote card	Citation
+Countdown 3-2-1	Compte à rebours 3-2-1
+Big sale	Grandes soldes
+Remove background (AI)	Supprimer l'arrière-plan (IA)
+Cut out the person / subject	Détourer la personne / le sujet
+Transform & keyframes	Transformation et images clés
+Scale	Taille
+Rotate	Rotation
+Opacity	Opacité
+Stabilize	Stabiliser
+Off	Désactivé
+Light	Léger
+Steady	Stable
+Locked	Verrouillé
+Motion tracking	Suivi de mouvement
+Track an object	Suivre un objet
+Auto highlights	Meilleurs moments auto
+Make a highlight reel	Créer un best-of
+Enhance quality	Améliorer la qualité
+Sharp upscale (for small or soft video)	Agrandissement net (vidéo petite ou floue)
+Remove object / watermark	Supprimer un objet / filigrane
+Fade in	Fondu d'entrée
+Fade out	Fondu de sortie
+Curve	Courbe
+Brightness	Luminosité
+Contrast	Contraste
+Temperature	Température
+Feather	Contour doux
+Invert	Inverser
+Blend	Fusion
+Crop	Recadrer
+Volume line	Courbe de volume
+Sound library	Bibliothèque sonore
+Music	Musique
+Sound effects	Effets sonores
+Voice-over	Voix off
+Import music / sound	Importer musique / son
+Language	Langue
+Saving	Enregistrement
+Preview	Aperçu
+Updates	Mises à jour
+Help	Aide
+Translate captions	Traduire les sous-titres
+Translate all captions	Tout traduire
+Add adjustment layer	Ajouter un calque de réglage
+Smooth slow-mo (creates in-between frames)	Ralenti fluide (crée des images intermédiaires)
+Mute clip	Couper le son
+Remove a colour	Retirer une couleur
+Chroma key (green screen)	Incrustation (fond vert)
+Split	Couper
+Delete	Supprimer
+Duplicate	Dupliquer
+Undo	Annuler
+Redo	Rétablir
+Done	Terminé
+Cancel	Annuler
+Settings	Paramètres
+Record	Enregistrer
+Auto captions	Sous-titres auto
+Edit captions	Modifier les sous-titres
+Empty track	Piste vide
+Audio track	Piste audio
+Adjustment layer	Calque de réglage
+Translations are a first draft - you can improve them in the app's lang folder.	Les traductions sont un premier jet - vous pouvez les améliorer dans le dossier lang de l'application.
+Template ready - change the words, and drop your own videos on the Main track	Modèle prêt - changez les textes et déposez vos vidéos sur la piste principale
+Sound added at the playhead	Son ajouté à la tête de lecture

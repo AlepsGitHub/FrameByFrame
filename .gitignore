@@ -1,0 +1,17 @@
+# build output
+build/
+build-*/
+dist/
+web/dist/
+winlibs/
+*.rgba
+*.o
+# private: the key official builds use for .fbf files (see src/FbfFile.cpp)
+# editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+dist-win/
+src/FbfSecret.local.h
+licence/

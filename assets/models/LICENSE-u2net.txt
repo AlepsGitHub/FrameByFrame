@@ -1,0 +1,3 @@
+u2netp.onnx - U^2-Net (portable) salient object segmentation model.
+Copyright (c) 2020 Xuebin Qin. Licensed under the Apache License 2.0.
+https://github.com/xuebinqin/U-2-Net  (ONNX export distributed by the rembg project)

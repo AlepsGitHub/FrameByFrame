@@ -1,0 +1,105 @@
+#name	Igbo
+# FrameByFrame interface text. Each line: English<TAB>translation. First draft - corrections welcome.
+Media	Mgbasa
+Audio	Ụda
+Text	Ederede
+Stickers	Akara
+Effects	Mmetụta
+Transitions	Mgbanwe
+Filters	Nzacha
+Captions	Ndepụta okwu
+Video	Vidiyo
+Mask	Mkpuchi
+Adjust	Hazie
+Speed	Ọsọ
+Animate	Mee ka ọ mee
+Style	Ụdị
+Export	Bupụ
+Add track	Tinye ụzọ
+Import media	Bubata mgbasa
+Home	Ụlọ
+Open project file...	Mepee faịlụ ọrụ...
+Welcome back	Nnọọ ọzọ
+Welcome to FrameByFrame	Nnọọ na FrameByFrame
+Start something new, or pick up where you left off.	Malite ihe ọhụrụ, ma ọ bụ gaa n'ihu ebe ị kwụsịrị.
+New project	Ọrụ ọhụrụ
+Canvas matches your first clip	Nha ga-eso vidiyo mbụ gị
+Start from a template	Malite site n'ụdị
+Your projects	Ọrụ gị
+YouTube / widescreen	YouTube / obosara
+Square post	Akwụkwọ akụkụ anọ
+Portrait post	Akwụkwọ kwụ ọtọ
+Birthday wishes	Ekele ụbọchị ọmụmụ
+Product promo	Mgbasa ahịa
+Vlog intro	Mmalite vlog
+Quote card	Kaadị okwu
+Countdown 3-2-1	Ngụkọ 3-2-1
+Big sale	Nnukwu ire
+Remove background (AI)	Wepụ azụ (AI)
+Cut out the person / subject	Bepụta onye ahụ
+Transform & keyframes	Mgbanwe na isi okpokolo
+Scale	Nha
+Position X	Ọnọdụ X
+Position Y	Ọnọdụ Y
+Rotate	Tụgharịa
+Opacity	Nghọta
+Stabilize	Mee ka ọ kwụsie ike
+Off	Gbanyụọ
+Light	Ntakịrị
+Steady	Kwụsiri ike
+Locked	Kpọchiri
+Motion tracking	Ịgbaso mmegharị
+Track an object	Soro ihe
+Auto highlights	Akụkụ kacha mma
+Make a highlight reel	Mee vidiyo kacha mma
+Enhance quality	Melite mma
+Sharp upscale (for small or soft video)	Mee ka ọ buo ma doo anya
+Remove object / watermark	Wepụ ihe / akara
+Volume	Olu
+Fade in	Bata nwayọ
+Fade out	Pụọ nwayọ
+Normal	Nkịtị
+Curve	Akụkụ
+Brightness	Ìhè
+Contrast	Ọdịiche
+Saturation	Ike agba
+Temperature	Okpomọkụ
+Feather	Ọnụ dị nro
+Invert	Tụgharịa
+Blend	Ngwakọta
+Crop	Bee ọnụ
+Volume line	Ahịrị olu
+Sound library	Ọbá ụda
+Music	Egwu
+Sound effects	Mmetụta ụda
+Voice-over	Olu nkọwa
+Import music / sound	Bubata egwu / ụda
+Language	Asụsụ
+Saving	Ichekwa
+Preview	Nlele
+Updates	Mmelite
+Help	Enyemaka
+Translate captions	Tụgharịa ndepụta okwu
+Translate all captions	Tụgharịa ha niile
+Add adjustment layer	Tinye oyi nhazi
+Smooth slow-mo (creates in-between frames)	Nwayọ dị nro (na-emepụta okpokolo)
+Mute clip	Gbachie ụda
+Remove a colour	Wepụ agba
+Chroma key (green screen)	Akwa ndụ ndụ
+Split	Kewaa
+Delete	Hichapụ
+Duplicate	Mepụta ọzọ
+Undo	Weghachi
+Redo	Mee ọzọ
+Done	Emechara
+Cancel	Kagbuo
+Settings	Ntọala
+Record	Dekọọ
+Auto captions	Ndepụta okwu akpaka
+Edit captions	Dezie ndepụta okwu
+Empty track	Ụzọ efu
+Audio track	Ụzọ ụda
+Adjustment layer	Oyi nhazi
+Translations are a first draft - you can improve them in the app's lang folder.	Ntụgharị a bụ nke mbụ - ị nwere ike imezi ya na folda lang.
+Template ready - change the words, and drop your own videos on the Main track	Ụdị adịla njikere - gbanwee okwu, tinye vidiyo gị na ụzọ Main
+Sound added at the playhead	Etinyela ụda

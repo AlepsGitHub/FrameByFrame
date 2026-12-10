@@ -1,0 +1,42 @@
+#name	Naijá (Pidgin)
+# FrameByFrame interface text. Each line: English<TAB>translation. First draft - corrections welcome.
+Audio	Sound
+Transitions	Change-over
+Import media	Bring media enter
+Welcome back	Welcome back o
+Start something new, or pick up where you left off.	Start something new, or continue where you stop.
+Canvas matches your first clip	Size go follow your first clip
+Start from a template	Start from template
+YouTube / widescreen	YouTube / wide screen
+Portrait post	Standing post
+Cut out the person / subject	Cut the person comot
+Transform & keyframes	Move & keyframes
+Scale	Size
+Rotate	Turn am
+Opacity	See-through
+Stabilize	Make am steady
+Light	Small
+Locked	Lock am
+Motion tracking	Follow movement
+Track an object	Follow one thing
+Auto highlights	Best parts
+Make a highlight reel	Make best-part video
+Enhance quality	Make am fine
+Sharp upscale (for small or soft video)	Make small video big & sharp
+Saturation	Colour strength
+Temperature	Warm / cold
+Feather	Soft edge
+Invert	Turn am around
+Blend	Mix
+Crop	Cut side
+Import music / sound	Bring music enter
+Smooth slow-mo (creates in-between frames)	Smooth slow-mo (e go add frames)
+Mute clip	Off the sound
+Remove a colour	Remove one colour
+Chroma key (green screen)	Green screen
+Split	Cut
+Duplicate	Copy
+Audio track	Sound track
+Translations are a first draft - you can improve them in the app's lang folder.	Dis translation na first draft - you fit fix am for the app lang folder.
+Template ready - change the words, and drop your own videos on the Main track	Template don ready - change the words, put your own videos for Main track
+Sound added at the playhead	Sound don enter for playhead
