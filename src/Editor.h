@@ -220,6 +220,9 @@ private:
     void proTip(pro::Feature f);
     void proBlocked(pro::Feature f);
     bool proCheckbox(const char* label, bool* v, pro::Feature f);  // locked: shows off, click explains
+    // Open-source edition: card pointing to the main app and the author's work (links in Links.h)
+    void drawMainAppPromo(float width);
+    void openLink(const char* url, const char* what);
     std::string proEmail_, proKey_, proMsg_;
     bool proFocus_ = false;
     void checkForUpdates();

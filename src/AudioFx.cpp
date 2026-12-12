@@ -9,6 +9,11 @@
 
 #include "Pro.h"
 
+#ifdef FBF_PRO
+extern "C" {
+#include "rnnoise.h"
+}
+#endif
 
 namespace afx {
 
@@ -40,6 +45,9 @@ void Biquad::highShelf(float fc, float gainDb, float sr) {
 // ------------------------------------------------------------------ chain
 ClipChain::ClipChain() {}
 ClipChain::~ClipChain() {
+#ifdef FBF_PRO
+    for (auto*& d : dn_) if (d) { rnnoise_destroy(d); d = nullptr; }
+#endif
 }
 
 void ClipChain::setup(const Clip& c, float sr) {
@@ -62,6 +70,43 @@ void ClipChain::setup(const Clip& c, float sr) {
 void ClipChain::process(const Clip& c, float* buf, int frames, float sr) {
     if (!ready_ || fx_ != (int)c.voiceFx) setup(c, sr);
 
+#ifdef FBF_PRO
+    // ---- AI noise reduction (RNNoise works on 480-sample frames at 48 kHz, so it adds 10 ms of latency)
+    if (c.denoise && pro::unlocked()) {
+        const int F = 480;
+        for (int ch = 0; ch < 2; ++ch) {
+            if (!dn_[ch]) { dn_[ch] = rnnoise_create(nullptr); dnOut_[ch].assign(F, 0.0f); dnIn_[ch].clear(); }
+            for (int i = 0; i < frames; ++i) {
+                dnIn_[ch].push_back(buf[i * 2 + ch] * 32768.0f);
+                if ((int)dnIn_[ch].size() == F) {
+                    float out[F];
+                    rnnoise_process_frame(dn_[ch], out, dnIn_[ch].data());
+                    dnIn_[ch].clear();
+                    dnOut_[ch].insert(dnOut_[ch].end(), out, out + F);
+                }
+                buf[i * 2 + ch] = dnOut_[ch].empty() ? 0.0f : dnOut_[ch].front() / 32768.0f;
+                if (!dnOut_[ch].empty()) dnOut_[ch].pop_front();
+            }
+        }
+    }
+
+    // ---- voice enhance: cut rumble, add presence and air, then a gentle compressor
+    if (c.enhance && pro::unlocked()) {
+        for (int i = 0; i < frames; ++i) {
+            float l = air_[0].run(pres_[0].run(hp_[0].run(buf[i * 2])));
+            float r = air_[1].run(pres_[1].run(hp_[1].run(buf[i * 2 + 1])));
+            float lvl = std::max(std::fabs(l), std::fabs(r));
+            float coef = lvl > compEnv_ ? 0.02f : 0.0004f;  // fast attack, slow release
+            compEnv_ += (lvl - compEnv_) * coef;
+            const float thr = 0.12f, ratio = 3.0f;
+            float gain = 1;
+            if (compEnv_ > thr) gain = std::pow(compEnv_ / thr, 1 / ratio - 1);
+            gain *= 1.7f;  // make-up
+            buf[i * 2] = l * gain;
+            buf[i * 2 + 1] = r * gain;
+        }
+    }
+#endif
 
     // ---- voice changer
     VoiceFx fx = c.voiceFx;

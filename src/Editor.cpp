@@ -1,4 +1,5 @@
 #include "Editor.h"
+#include "Links.h"
 #include "I18n.h"
 #include "Proxy.h"
 
@@ -1472,6 +1473,9 @@ void Editor::drawTopBar(float x, float y, float w, float h) {
         ImGui::Separator();
         if (ImGui::MenuItem(ICON_SETTINGS "  Settings...")) settingsOpen_ = true;
         if (ImGui::MenuItem("Keyboard shortcuts", "?")) shortcutsOpen_ = true;
+        ImGui::Separator();
+        if (ImGui::MenuItem(ICON_DOWNLOAD "  Get the main FrameByFrame app")) openLink(kMainAppUrl, "Main app");
+        if (ImGui::MenuItem(ICON_GLOBE "  See more of my work")) openLink(kMyWorkUrl, "My work");
         ImGui::EndPopup();
     }
 
@@ -5978,6 +5982,49 @@ static bool newerVersion(const std::string& a, const std::string& b) {  // is a 
     return false;
 }
 
+// ------------------------------------------------------------------ main app / website links
+void Editor::openLink(const char* url, const char* what) {
+    if (!url || !*url) { toast(std::string(what) + " - link coming soon"); return; }
+#ifdef __EMSCRIPTEN__
+    webio::openUrl(url);
+#else
+    SDL_OpenURL(url);
+#endif
+}
+
+void Editor::drawMainAppPromo(float width) {
+    const float S = std::max(1.0f, ImGui::GetFontSize() / 15.0f);
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const ImVec2 p = ImGui::GetCursorScreenPos();
+    const float pad = 12 * S;
+    const float startX = ImGui::GetCursorPosX();
+    dl->ChannelsSplit(2);  // content on top, card drawn behind it once its height is known
+    dl->ChannelsSetCurrent(1);
+    ImGui::SetCursorScreenPos(ImVec2(p.x + pad, p.y + pad));
+    if (fonts_.bold) ImGui::PushFont(fonts_.bold);
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width - pad * 2);
+    ImGui::TextWrapped("Get the main FrameByFrame app");
+    ImGui::PopTextWrapPos();
+    if (fonts_.bold) ImGui::PopFont();
+    ImGui::SetCursorScreenPos(ImVec2(p.x + pad, ImGui::GetCursorScreenPos().y + 2 * S));
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width - pad * 2);
+    ImGui::TextColored(ImVec4(0.72f, 0.74f, 0.80f, 1), "%s",
+                       "The main app is the best FrameByFrame: official installer, automatic updates, new features first and support from the developer.");
+    ImGui::PopTextWrapPos();
+    ImGui::SetCursorScreenPos(ImVec2(p.x + pad, ImGui::GetCursorScreenPos().y + 6 * S));
+    if (ui::GradientButton(ICON_DOWNLOAD "  Get the main app", ImVec2(width - pad * 2, 0))) openLink(kMainAppUrl, "Main app");
+    ImGui::SetCursorScreenPos(ImVec2(p.x + pad, ImGui::GetCursorScreenPos().y + 6 * S));
+    if (ImGui::TextLink("See more of my work")) openLink(kMyWorkUrl, "My work");
+    const float bottom = ImGui::GetItemRectMax().y + pad;
+    dl->ChannelsSetCurrent(0);
+    dl->AddRectFilled(p, ImVec2(p.x + width, bottom), col::card, 12);
+    dl->AddRect(p, ImVec2(p.x + width, bottom), ui::kCyan, 12, 0, 1.5f);
+    dl->ChannelsMerge();
+    ImGui::SetCursorScreenPos(ImVec2(p.x, bottom + 6 * S));
+    ImGui::SetCursorPosX(startX);
+    ImGui::Dummy(ImVec2(width, 0));
+}
+
 // ------------------------------------------------------------------ Pro features
 void Editor::proBadge() {
     if (pro::unlocked()) return;
@@ -6108,31 +6155,10 @@ void Editor::drawSettings() {
     }
     if (proCheckbox(ICON_CPU "  Use my graphics card for exports (NVIDIA / AMD / Intel)", &exportSettings_.hardware, pro::Feature::HardwareEncode)) ch = true;
 #endif
-    ui::Section("FrameByFrame Pro");
+    ui::Section("FrameByFrame");
     if (proFocus_) { ImGui::SetScrollHereY(0.2f); proFocus_ = false; }
-    if (!pro::built()) {
-        ImGui::PushTextWrapPos(0);
-        ImGui::TextDisabled("%s", "This is the free open-source version. Auto captions, 2K/4K and HEVC export, graphics-card exports, "
-                                  "noise reduction, voice enhance, text to speech and auto-duck are in the official FrameByFrame Pro app.");
-        ImGui::PopTextWrapPos();
-    } else if (pro::unlocked()) {
-        ImGui::TextColored(kAccent, "%s", (std::string(ICON_UNLOCK "  Pro is active - licensed to ") + pro::licensedTo()).c_str());
-        if (ImGui::SmallButton("Remove licence from this computer")) { pro::deactivate(); proMsg_ = "Licence removed."; }
-    } else {
-        ImGui::PushTextWrapPos(0);
-        ImGui::TextDisabled("%s", "Unlocks auto captions, 2K/4K and HEVC export, graphics-card exports, noise reduction, voice enhance, text to speech and auto-duck.");
-        ImGui::PopTextWrapPos();
-        ImGui::SetNextItemWidth(-1);
-        ImGui::InputTextWithHint("##proemail", "Email you bought Pro with", &proEmail_);
-        ImGui::SetNextItemWidth(-1);
-        ImGui::InputTextWithHint("##prokey", "Licence key (FBF-...)", &proKey_);
-        if (ui::GradientButton(ICON_UNLOCK "  Unlock Pro", ImVec2(160, 0))) {
-            std::string err;
-            if (pro::activate(proEmail_, proKey_, err)) { proMsg_ = "Pro unlocked - thank you!"; proKey_.clear(); toast("FrameByFrame Pro unlocked"); }
-            else proMsg_ = err;
-        }
-    }
-    if (!proMsg_.empty()) ImGui::TextColored(ImVec4(0.6f, 0.6f, 0.66f, 1), "%s", proMsg_.c_str());
+    ImGui::TextDisabled("%s", "Open-source edition - every feature is included.");
+    drawMainAppPromo(std::min(ImGui::GetContentRegionAvail().x, 460.0f * std::max(1.0f, ImGui::GetFontSize() / 15.0f)));
     ui::Section("Updates");
     ImGui::TextDisabled("Version %s", fbf::kAppVersion);
 #ifndef __EMSCRIPTEN__
@@ -7551,6 +7577,14 @@ void Editor::drawHome() {
         navItem(ICON_HOME, "Home", true);
         if (navItem(ICON_OPEN, "Open project file...", false)) openProjectDialog();
         if (navItem(ICON_IMPORT, "Import media", false)) { startNewProject(0, 0); openImportDialog(); }
+        {  // open-source edition: "get the main app" card above the projects folder
+            const float cardW = sideW - 28 * S, cardH = 200 * S;  // cardH: room it needs, roughly
+            const float y = H - 104 * S - cardH - 10 * S;
+            if (y > ImGui::GetCursorPosY() + 12 * S) {
+                ImGui::SetCursorPos(ImVec2(14 * S, y));
+                drawMainAppPromo(cardW);
+            }
+        }
         ImGui::SetCursorPosY(H - 104 * S);
         ImGui::Separator();
 #ifdef __EMSCRIPTEN__

@@ -30,11 +30,19 @@ std::string normEmail(std::string e) {
 }  // namespace
 
 bool built() {
+#ifdef FBF_PRO
+    return true;
+#else
+    return false;
+#endif
+}
+
+bool licensing() {
     return false;
 }
 
-bool unlocked() { return built() && g_unlocked; }
-std::string licensedTo() { return unlocked() ? g_email : std::string(); }
+bool unlocked() { return built(); }  // open-source edition: everything is unlocked
+std::string licensedTo() { return licensing() && unlocked() ? g_email : std::string(); }
 
 bool verify(const std::string& email, const std::string& key) {
     (void)email; (void)key;
@@ -43,7 +51,7 @@ bool verify(const std::string& email, const std::string& key) {
 
 void load() {
     g_unlocked = false;
-    if (!built()) return;
+    if (!licensing()) return;
     std::ifstream f(fs::u8path(appConfigFile("licence.txt")));
     std::string email, key;
     std::getline(f, email);
@@ -52,7 +60,7 @@ void load() {
 }
 
 bool activate(const std::string& email, const std::string& key, std::string& err) {
-    if (!built()) { err = "This free version doesn't include Pro features. Get the official app from the FrameByFrame website."; return false; }
+    if (!licensing()) { err = "This edition has every feature unlocked already."; return false; }
     if (normEmail(email).find('@') == std::string::npos) { err = "Type the email address you bought Pro with."; return false; }
     if (!verify(email, key)) { err = "That key doesn't match this email. Check both and try again."; return false; }
     std::ofstream f(fs::u8path(appConfigFile("licence.txt")));

@@ -31,6 +31,9 @@ static void px(const std::vector<uint8_t>& img, int w, int x, int y, int rgb[3])
 
 int main(int argc, char** argv) {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
+#ifdef FBF_PRO
+    pro::unlockForTests();  // the tests cover the Pro features too
+#endif
     std::string video = argc > 1 ? argv[1] : "/tmp/fbf-test/bg.mp4";
     // ---- easing
     for (int e = 0; e < (int)Ease::Count; ++e) {

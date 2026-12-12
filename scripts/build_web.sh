@@ -4,7 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 P=${WASM_PREFIX:-$HOME/wasm/prefix}
-PRO=0  # the free version
+PRO=${FBF_PRO:-1}  # Pro features (auto captions, audio AI, 4K/HEVC)
+WB=${WHISPER_WASM_BUILD:-$HOME/wasm/whisper-build}   # whisper.cpp built with emcmake, WHISPER_WASM_PTHREAD=OFF
 OUT=web/dist
 OBJ=build-web
 mkdir -p "$OUT" "$OBJ"
@@ -14,6 +15,10 @@ SRC="src/main.cpp src/Editor.cpp src/FileBrowser.cpp src/Formats.cpp src/Library
      $I/imgui.cpp $I/imgui_draw.cpp $I/imgui_tables.cpp $I/imgui_widgets.cpp $I/backends/imgui_impl_sdl2.cpp
      $I/backends/imgui_impl_opengl3.cpp $I/misc/cpp/imgui_stdlib.cpp"
 PROLIBS=""
+if [ "$PRO" = 1 ]; then
+  CXXFLAGS="$CXXFLAGS -DFBF_PRO=1 -Ithird_party/whisper/include -Ithird_party/whisper/ggml/include -Ithird_party/rnnoise/include"
+  PROLIBS="$WB/src/libwhisper.a $WB/ggml/src/libggml.a $WB/ggml/src/libggml-cpu.a $WB/ggml/src/libggml-base.a"
+fi
 OBJS=""
 pids=()
 for f in $SRC; do
@@ -25,6 +30,13 @@ for f in $SRC; do
 done
 if [ ! -f "$OBJ/miniz.o" ]; then emcc -O3 -c third_party/miniz/miniz.c -o "$OBJ/miniz.o" & pids+=($!); fi
 OBJS="$OBJS $OBJ/miniz.o"
+if [ "$PRO" = 1 ]; then
+for f in third_party/rnnoise/src/*.c; do
+  o="$OBJ/rnn_$(basename "$f" .c).o"
+  [ -f "$o" ] || { emcc -O3 -Ithird_party/rnnoise/include -Ithird_party/rnnoise/src -c "$f" -o "$o" & pids+=($!); }
+  OBJS="$OBJS $o"
+done
+fi
 for p in "${pids[@]}"; do wait "$p"; done
 rm -rf "$OBJ/assets" && mkdir -p "$OBJ/assets/fonts" && cp assets/fonts/*.ttf "$OBJ/assets/fonts/" && cp -r assets/lang assets/templates assets/sounds "$OBJ/assets/"
 em++ -O3 $OBJS -o "$OUT/framebyframe.js" \

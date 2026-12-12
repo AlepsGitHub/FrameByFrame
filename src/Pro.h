@@ -1,8 +1,8 @@
 // FrameByFrame - Pro features and licence keys
 //
-// The free version (built from the public repository) does not contain the Pro features.
-// The official app contains them and unlocks them with a licence key (email + key), checked
-// offline with an Ed25519 signature: the app only holds the public key, so keys can't be forged.
+// Main app: the Pro features are unlocked with a licence key (email + key), checked offline with an
+// Ed25519 signature; the app only holds the public key, so keys can't be forged (FBF_LICENSING).
+// Open-source edition: built without FBF_LICENSING, so every feature is unlocked.
 #pragma once
 #include <string>
 
@@ -11,7 +11,8 @@ namespace pro {
 enum class Feature { AutoCaptions, Export4K, ExportHEVC, HardwareEncode, ReduceNoise, EnhanceVoice, TextToSpeech, AutoDuck };
 
 bool built();      // this build contains the Pro features (official app)
-bool unlocked();   // built() and a valid licence is active
+bool licensing();  // main app: Pro needs a licence key (false in the open-source edition)
+bool unlocked();   // Pro features usable now (always true in the open-source edition)
 void load();       // reads the saved licence (call once at start-up)
 bool activate(const std::string& email, const std::string& key, std::string& err);
 void deactivate();

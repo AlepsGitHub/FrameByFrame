@@ -25,7 +25,11 @@ void AudioMixer::mix(const Project& p, double t, int frames, float* out) {
     for (auto& tr : p.tracks) {
         if (tr.muted || tr.type == TrackType::Text) continue;
         if (anySolo && !tr.solo) continue;  // solo: only the solo'd tracks play
+#ifdef FBF_PRO
+        bool ducked = tr.duck && tr.type == TrackType::Audio && pro::unlocked();  // auto-duck (Pro)
+#else
         bool ducked = false;
+#endif
         anyDuck |= ducked;
         float* bus = ducked ? duckBus_.data() : voiceBus_.data();
         for (auto& c : tr.clips) {

@@ -50,9 +50,36 @@ endif()
 find_package(Threads REQUIRED)
 
 # ---------------------------------------------------------------- Pro features
-# The official app is built with FBF_PRO (auto captions, 4K/HEVC/hardware export, audio AI).
-# The public repository doesn't contain the Pro code, so it builds the free version.
+# FBF_PRO: auto captions, 2K/4K/HEVC/graphics-card export, noise reduction, voice enhance, TTS, auto-duck.
+option(FBF_PRO "Build the Pro features" ON)
 set(FBF_PRO_LIBS "")
+if(FBF_PRO)
+# ---------------------------------------------------------------- whisper.cpp (auto-captions)
+set(WHISPER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64|amd64")
+  # portable but fast: any PC from ~2013 onwards (Haswell / AMD Excavator)
+  set(GGML_AVX ON CACHE BOOL "" FORCE)
+  set(GGML_AVX2 ON CACHE BOOL "" FORCE)
+  set(GGML_FMA ON CACHE BOOL "" FORCE)
+  set(GGML_F16C ON CACHE BOOL "" FORCE)
+endif()
+add_subdirectory(third_party/whisper EXCLUDE_FROM_ALL)
+if(MINGW)
+  target_compile_options(ggml-cpu PRIVATE -include ${CMAKE_CURRENT_SOURCE_DIR}/cmake/mingw_compat.h)
+endif()
+file(GLOB RNNOISE_SRC third_party/rnnoise/src/*.c)
+add_library(rnnoise STATIC ${RNNOISE_SRC})
+target_include_directories(rnnoise PUBLIC third_party/rnnoise/include PRIVATE third_party/rnnoise/src)
+set_target_properties(rnnoise PROPERTIES C_STANDARD 99)
+target_compile_definitions(rnnoise PRIVATE _USE_MATH_DEFINES)
+set(FBF_PRO_LIBS rnnoise whisper)
+add_compile_definitions(FBF_PRO=1)
+endif()
 
 # ---------------------------------------------------------------- Dear ImGui
 set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/imgui)

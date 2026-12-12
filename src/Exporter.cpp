@@ -168,7 +168,17 @@ bool ExportJob::begin(const Project& p, const ExportSettings& sIn, std::string& 
         // encoders to try, best first; a hardware encoder only opens when that graphics card is present
         std::vector<const char*> names;
         if (gif) names = {"gif"};
+#ifdef FBF_PRO
+        else if (fmt == ExportFormat::MP4_HEVC) {
+            if (s.hardware) names = {"hevc_nvenc", "hevc_amf", "hevc_qsv", "hevc_mf"};
+            names.push_back("libx265");
+        } else {
+            if (s.hardware) names = {"h264_nvenc", "h264_amf", "h264_qsv", "h264_mf"};
+            names.push_back("libx264");
+        }
+#else
         else names = {"libx264"};
+#endif
         const AVCodec* vc = nullptr;
         int oldLevel = av_log_get_level();
         av_log_set_level(AV_LOG_QUIET);  // hardware encoders that aren't there complain loudly

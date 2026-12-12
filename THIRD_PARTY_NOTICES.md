@@ -6,6 +6,8 @@ following projects, each under its own licence. Their licence texts are kept nex
 | Component | Where | Licence |
 |---|---|---|
 | Dear ImGui | `third_party/imgui` | MIT (`third_party/imgui/LICENSE.txt`) |
+| whisper.cpp / ggml (speech-to-text) | `third_party/whisper` | MIT (`third_party/whisper/LICENSE`) |
+| RNNoise (noise reduction) | `third_party/rnnoise` | BSD-3-Clause (`third_party/rnnoise/COPYING`) |
 | miniz (zip / PNG) | `third_party/miniz` | MIT (`third_party/miniz/LICENSE`) |
 | ONNX Runtime C API headers | `third_party/onnxruntime` | MIT (`third_party/onnxruntime/LICENSE-onnxruntime.txt`) |
 | U²-Net portable model (background removal) | `assets/models/u2netp.onnx` | Apache-2.0 (`assets/models/LICENSE-u2net.txt`) |
